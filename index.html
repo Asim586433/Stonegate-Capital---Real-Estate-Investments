@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stonegate Capital | Real Estate Investments</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2F4F4F;
+            --secondary: #3A6351;
+            --accent: #C5A46D;
+            --light: #F8F9FA;
+            --dark: #333333;
+            --gray: #6c757d;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Lora', serif;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+        
+        a:hover {
+            color: var(--accent);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-family: 'Lora', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        nav ul li a:hover, 
+        nav ul li a.active {
+            color: var(--secondary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1973&q=80') no-repeat center center/cover;
+            height: 100vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .about-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Values Section */
+        .values {
+            background-color: #f8f9fa;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .value-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 20px;
+            color: white;
+        }
+        
+        /* Contact Form */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            background-color: var(--primary);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+        }
+        
+        .contact-info h3 {
+            color: white;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col ul li a {
+            color: #ccc;
+        }
+        
+        .footer-col ul li a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1100;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 40px;
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+        }
+        
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .modal-img {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .modal-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .modal-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-box {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Password Protection */
+        .password-protection {
+            background-color: white;
+            padding: 60px 40px;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 500px;
+            margin: 100px auto;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .password-form {
+            margin-top: 30px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container,
+            .modal-body,
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Stonegate<span>Capital</span></a>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul id="menu">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#" class="btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Strategic Real Estate Investments</h1>
+            <p>We identify, acquire, and manage high-potential properties to deliver superior returns for our investors and partners.</p>
+            <div class="hero-buttons">
+                <a href="contact.html" class="btn">Get in Touch</a>
+                <a href="portfolio.html" class="btn btn-outline" style="margin-left: 15px;">View Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Preview Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center">About Our Firm</h2>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 40px;">Stonegate Capital is a premier real estate investment firm specializing in value-add multifamily and commercial properties across growing markets in the United States.</p>
+            
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Modern building">
+                </div>
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>To generate consistent, risk-adjusted returns for our investors through the strategic acquisition and management of income-producing real estate.</p>
+                    <p>Since our founding in 2008, we have acquired over $1.2 billion in assets and delivered an average annual return of 18.7% to our investment partners.</p>
+                    <a href="about.html" class="btn" style="margin-top: 20px;">Learn More About Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="section values">
+        <div class="container">
+            <h2 class="text-center">Our Investment Philosophy</h2>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 40px;">We follow a disciplined approach to real estate investing based on core principles that have stood the test of time.</p>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-search-dollar"></i>
+                    </div>
+                    <h3>Value Focus</h3>
+                    <p>We target properties with value-add potential through strategic renovations, operational improvements, and market repositioning.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Risk Management</h3>
+                    <p>We employ rigorous due diligence and conservative underwriting to protect investor capital and maximize returns.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Growth Orientation</h3>
+                    <p>We focus on markets with strong demographic trends, job growth, and economic diversification to drive appreciation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Preview Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center">Featured Properties</h2>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 40px;">Explore our portfolio of successfully acquired and managed properties across key growth markets.</p>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-property="property1">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Luxury Apartments" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Harbor View Apartments</h3>
+                        <p>Miami, FL | 240 Units</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-property="property2">
+                    <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Modern Office Building" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>TechHub Office Center</h3>
+                        <p>Austin, TX | 85,000 SQ FT</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-property="property3">
+                    <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w-784&q=80" alt="Mixed Use Development" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Willow Creek Plaza</h3>
+                        <p>Denver, CO | Mixed-Use</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 40px;">
+                <a href="portfolio.html" class="btn">View Full Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background-color: var(--primary); color: white;">
+        <div class="container text-center">
+            <h2 style="color: white;">Ready to Invest with Us?</h2>
+            <p style="max-width: 700px; margin: 0 auto 30px; color: #ccc;">Join our growing network of investors and take advantage of exclusive real estate investment opportunities.</p>
+            <a href="contact.html" class="btn" style="background-color: var(--accent);">Contact Our Team</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h4>Stonegate Capital</h4>
+                <p>Providing strategic real estate investment solutions since 2008.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Investor Resources</h4>
+                <ul>
+                    <li><a href="#">Investment Strategy</a></li>
+                    <li><a href="#">Market Reports</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Login Portal</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt contact-icon"></i> 1234 Financial Blvd, Suite 500</li>
+                    <li><i class="fas fa-phone contact-icon"></i> (555) 123-4567</li>
+                    <li><i class="fas fa-envelope contact-icon"></i> info@stonegatecapital.com</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="container copyright">
+            <p>&copy; 2023 Stonegate Capital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Property Modal -->
+    <div class="modal" id="propertyModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2 id="modalTitle">Property Title</h2>
+                <p id="modalLocation" style="color: var(--gray);">Location</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img id="modalImage" src="" alt="Property Image">
+                </div>
+                <div class="modal-details">
+                    <h3>Project Overview</h3>
+                    <p id="modalDescription">Property description will appear here.</p>
+                    
+                    <div class="modal-stats">
+                        <div class="stat-box">
+                            <div class="stat-value" id="statUnits">240</div>
+                            <div class="stat-label">Units</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="statYear">2022</div>
+                            <div class="stat-label">Acquisition</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="statROI">18.5%</div>
+                            <div class="stat-label">Annual ROI</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="statValue">$48M</div>
+                            <div class="stat-label">Value</div>
+                        </div>
+                    </div>
+                    
+                    <h4>Renovation Scope</h4>
+                    <ul id="modalRenovation">
+                        <li>Item 1</li>
+                        <li>Item 2</li>
+                    </ul>
+                    
+                    <h4>Investment Highlights</h4>
+                    <ul id="modalHighlights">
+                        <li>Highlight 1</li>
+                        <li>Highlight 2</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('menu').classList.toggle('show');
+        });
+        
+        // Property Data
+        const properties = {
+            property1: {
+                title: "Harbor View Apartments",
+                location: "Miami, FL",
+                image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80",
+                description: "A luxury waterfront apartment community in the heart of Miami's Brickell district. This property was acquired in 2021 with a value-add strategy focused on unit renovations and amenity upgrades.",
+                units: "240",
+                year: "2021",
+                roi: "18.5%",
+                value: "$48M",
+                renovation: [
+                    "Full interior unit renovations",
+                    "Lobby and common area upgrades",
+                    "Pool and amenity deck renovation",
+                    "Fitness center expansion"
+                ],
+                highlights: [
+                    "Prime waterfront location",
+                    "20% rental premium achieved after renovation",
+                    "95% occupancy within 6 months of renovation completion",
+                    "Refinanced after 18 months, returning 40% of investor capital"
+                ]
+            },
+            property2: {
+                title: "TechHub Office Center",
+                location: "Austin, TX",
+                image: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80",
+                description: "A Class A office building in Austin's growing tech corridor. Acquired with a repositioning strategy to attract technology tenants through modern amenities and flexible workspace configurations.",
+                units: "85,000",
+                year: "2020",
+                roi: "22.3%",
+                value: "$32M",
+                renovation: [
+                    "Facade and lobby modernization",
+                    "Common area and conference center upgrades",
+                    "HVAC and building systems improvements",
+                    "Outdoor workspace and terrace additions"
+                ],
+                highlights: [
+                    "Located in Austin's fastest-growing submarket",
+                    "Leased to 92% capacity with tech tenants",
+                    "5-year average lease term providing stable cash flow",
+                    "35% appreciation since acquisition"
+                ]
+            },
+            property3: {
+                title: "Willow Creek Plaza",
+                location: "Denver, CO",
+                image: "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=784&q=80",
+                description: "A mixed-use development in Denver's LoHi neighborhood featuring retail space, restaurants, and luxury residential units. This property represented our first ground-up development project.",
+                units: "84",
+                year: "2019",
+                roi: "26.7%",
+                value: "$65M",
+                renovation: [
+                    "Ground-up development",
+                    "High-end finishes throughout",
+                    "Green building certification",
+                    "Rooftop terrace with mountain views"
+                ],
+                highlights: [
+                    "100% leased within 10 months of completion",
+                    "Retail tenants include premium brands",
+                    "LEED Gold certification achieved",
+                    "45% investor return upon stabilization"
+                ]
+            }
+        };
+        
+        // Modal functionality
+        const modal = document.getElementById('propertyModal');
+        const closeModal = document.querySelector('.close-modal');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        portfolioItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const propertyId = this.getAttribute('data-property');
+                const property = properties[propertyId];
+                
+                document.getElementById('modalTitle').textContent = property.title;
+                document.getElementById('modalLocation').textContent = property.location;
+                document.getElementById('modalImage').src = property.image;
+                document.getElementById('modalDescription').textContent = property.description;
+                document.getElementById('statUnits').textContent = property.units;
+                document.getElementById('statYear').textContent = property.year;
+                document.getElementById('statROI').textContent = property.roi;
+                document.getElementById('statValue').textContent = property.value;
+                
+                // Populate renovation list
+                const renovationList = document.getElementById('modalRenovation');
+                renovationList.innerHTML = '';
+                property.renovation.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    renovationList.appendChild(li);
+                });
+                
+                // Populate highlights list
+                const highlightsList = document.getElementById('modalHighlights');
+                highlightsList.innerHTML = '';
+                property.highlights.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    highlightsList.appendChild(li);
+                });
+                
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>
