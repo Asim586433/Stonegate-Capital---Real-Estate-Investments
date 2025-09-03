@@ -492,6 +492,17 @@
             margin-top: 30px;
         }
         
+        /* Page Styles */
+        .page {
+            display: none;
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
         /* Responsive Styles */
         @media (max-width: 992px) {
             .about-content,
@@ -553,134 +564,357 @@
     <!-- Header -->
     <header>
         <div class="container header-container">
-            <a href="index.html" class="logo">Stonegate<span>Capital</span></a>
+            <a href="#" class="logo" onclick="showPage('home')">Stonegate<span>Capital</span></a>
             <div class="mobile-menu-btn">
                 <i class="fas fa-bars"></i>
             </div>
             <nav>
                 <ul id="menu">
-                    <li><a href="index.html" class="active">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="portfolio.html">Portfolio</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="#" class="btn">Login</a></li>
+                    <li><a href="#" class="active" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('about')">About</a></li>
+                    <li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li>
+                    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                    <li><a href="#" class="btn" onclick="showPage('login')">Login</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Strategic Real Estate Investments</h1>
-            <p>We identify, acquire, and manage high-potential properties to deliver superior returns for our investors and partners.</p>
-            <div class="hero-buttons">
-                <a href="contact.html" class="btn">Get in Touch</a>
-                <a href="portfolio.html" class="btn btn-outline" style="margin-left: 15px;">View Portfolio</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Preview Section -->
-    <section class="section">
-        <div class="container">
-            <h2 class="text-center">About Our Firm</h2>
-            <p class="text-center" style="max-width: 700px; margin: 0 auto 40px;">Stonegate Capital is a premier real estate investment firm specializing in value-add multifamily and commercial properties across growing markets in the United States.</p>
-            
-            <div class="about-content">
-                <div class="about-img">
-                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Modern building">
-                </div>
-                <div class="about-text">
-                    <h3>Our Mission</h3>
-                    <p>To generate consistent, risk-adjusted returns for our investors through the strategic acquisition and management of income-producing real estate.</p>
-                    <p>Since our founding in 2008, we have acquired over $1.2 billion in assets and delivered an average annual return of 18.7% to our investment partners.</p>
-                    <a href="about.html" class="btn" style="margin-top: 20px;">Learn More About Us</a>
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Strategic Real Estate Investments</h1>
+                <p>We identify, acquire, and manage high-potential properties to deliver superior returns for our investors and partners.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn" onclick="showPage('contact')">Get in Touch</a>
+                    <a href="#" class="btn btn-outline" onclick="showPage('portfolio')" style="margin-left: 15px;">View Portfolio</a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Values Section -->
-    <section class="section values">
-        <div class="container">
-            <h2 class="text-center">Our Investment Philosophy</h2>
-            <p class="text-center" style="max-width: 700px; margin: 0 auto 40px;">We follow a disciplined approach to real estate investing based on core principles that have stood the test of time.</p>
-            
-            <div class="values-grid">
-                <div class="value-card">
-                    <div class="value-icon">
-                        <i class="fas fa-search-dollar"></i>
+        <!-- About Preview Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="text-center">About Our Firm</h2>
+                <p class="text-center" style="max-width: 700px; margin: 0 auto 40px;">Stonegate Capital is a premier real estate investment firm specializing in value-add multifamily and commercial properties across growing markets in the United States.</p>
+                
+                <div class="about-content">
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Modern building">
                     </div>
-                    <h3>Value Focus</h3>
-                    <p>We target properties with value-add potential through strategic renovations, operational improvements, and market repositioning.</p>
+                    <div class="about-text">
+                        <h3>Our Mission</h3>
+                        <p>To generate consistent, risk-adjusted returns for our investors through the strategic acquisition and management of income-producing real estate.</p>
+                        <p>Since our founding in 2008, we have acquired over $1.2 billion in assets and delivered an average annual return of 18.7% to our investment partners.</p>
+                        <a href="#" class="btn" style="margin-top: 20px;" onclick="showPage('about')">Learn More About Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="section values">
+            <div class="container">
+                <h2 class="text-center">Our Investment Philosophy</h2>
+                <p class="text-center" style="max-width: 700px; margin: 0 auto 40px;">We follow a disciplined approach to real estate investing based on core principles that have stood the test of time.</p>
+                
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-search-dollar"></i>
+                        </div>
+                        <h3>Value Focus</h3>
+                        <p>We target properties with value-add potential through strategic renovations, operational improvements, and market repositioning.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Risk Management</h3>
+                        <p>We employ rigorous due diligence and conservative underwriting to protect investor capital and maximize returns.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Growth Orientation</h3>
+                        <p>We focus on markets with strong demographic trends, job growth, and economic diversification to drive appreciation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Preview Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="text-center">Featured Properties</h2>
+                <p class="text-center" style="max-width: 700px; margin: 0 auto 40px;">Explore our portfolio of successfully acquired and managed properties across key growth markets.</p>
+                
+                <div class="portfolio-grid">
+                    <div class="portfolio-item" data-property="property1">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Luxury Apartments" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h3>Harbor View Apartments</h3>
+                            <p>Miami, FL | 240 Units</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-property="property2">
+                        <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Modern Office Building" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h3>TechHub Office Center</h3>
+                            <p>Austin, TX | 85,000 SQ FT</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-property="property3">
+                        <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=784&q=80" alt="Mixed Use Development" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h3>Willow Creek Plaza</h3>
+                            <p>Denver, CO | Mixed-Use</p>
+                        </div>
+                    </div>
                 </div>
                 
-                <div class="value-card">
-                    <div class="value-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3>Risk Management</h3>
-                    <p>We employ rigorous due diligence and conservative underwriting to protect investor capital and maximize returns.</p>
-                </div>
-                
-                <div class="value-card">
-                    <div class="value-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3>Growth Orientation</h3>
-                    <p>We focus on markets with strong demographic trends, job growth, and economic diversification to drive appreciation.</p>
+                <div class="text-center" style="margin-top: 40px;">
+                    <a href="#" class="btn" onclick="showPage('portfolio')">View Full Portfolio</a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Portfolio Preview Section -->
-    <section class="section">
-        <div class="container">
-            <h2 class="text-center">Featured Properties</h2>
-            <p class="text-center" style="max-width: 700px; margin: 0 auto 40px;">Explore our portfolio of successfully acquired and managed properties across key growth markets.</p>
-            
-            <div class="portfolio-grid">
-                <div class="portfolio-item" data-property="property1">
-                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Luxury Apartments" class="portfolio-img">
-                    <div class="portfolio-overlay">
-                        <h3>Harbor View Apartments</h3>
-                        <p>Miami, FL | 240 Units</p>
-                    </div>
-                </div>
-                
-                <div class="portfolio-item" data-property="property2">
-                    <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Modern Office Building" class="portfolio-img">
-                    <div class="portfolio-overlay">
-                        <h3>TechHub Office Center</h3>
-                        <p>Austin, TX | 85,000 SQ FT</p>
-                    </div>
-                </div>
-                
-                <div class="portfolio-item" data-property="property3">
-                    <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w-784&q=80" alt="Mixed Use Development" class="portfolio-img">
-                    <div class="portfolio-overlay">
-                        <h3>Willow Creek Plaza</h3>
-                        <p>Denver, CO | Mixed-Use</p>
-                    </div>
-                </div>
+        <!-- CTA Section -->
+        <section class="section" style="background-color: var(--primary); color: white;">
+            <div class="container text-center">
+                <h2 style="color: white;">Ready to Invest with Us?</h2>
+                <p style="max-width: 700px; margin: 0 auto 30px; color: #ccc;">Join our growing network of investors and take advantage of exclusive real estate investment opportunities.</p>
+                <a href="#" class="btn" style="background-color: var(--accent);" onclick="showPage('contact')">Contact Our Team</a>
             </div>
-            
-            <div class="text-center" style="margin-top: 40px;">
-                <a href="portfolio.html" class="btn">View Full Portfolio</a>
-            </div>
-        </div>
-    </section>
+        </section>
+    </div>
 
-    <!-- CTA Section -->
-    <section class="section" style="background-color: var(--primary); color: white;">
-        <div class="container text-center">
-            <h2 style="color: white;">Ready to Invest with Us?</h2>
-            <p style="max-width: 700px; margin: 0 auto 30px; color: #ccc;">Join our growing network of investors and take advantage of exclusive real estate investment opportunities.</p>
-            <a href="contact.html" class="btn" style="background-color: var(--accent);">Contact Our Team</a>
-        </div>
-    </section>
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section class="section" style="padding-top: 150px;">
+            <div class="container">
+                <h2>Our Story</h2>
+                <div class="about-content">
+                    <div>
+                        <p>Founded in 2008, Stonegate Capital was established during a period of significant market disruption. Our founders saw opportunity where others saw only risk, and this contrarian approach has been central to our success ever since.</p>
+                        <p>Over the past 15 years, we've navigated multiple market cycles, continually refining our investment strategy and building a team of industry experts with deep market knowledge and operational expertise.</p>
+                        <p>Today, we manage a diverse portfolio of commercial and multifamily properties across the Sun Belt and Western United States, with a focus on markets demonstrating strong fundamentals and growth potential.</p>
+                    </div>
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Our team">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section values">
+            <div class="container">
+                <h2 class="text-center">Our Leadership Team</h2>
+                <p class="text-center" style="max-width: 700px; margin: 0 auto 40px;">Our experienced leadership team brings decades of real estate investment, management, and development expertise.</p>
+                
+                <div class="values-grid">
+                    <div class="value-card">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80" alt="CEO" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 20px;">
+                        <h3>Robert Evans</h3>
+                        <p style="color: var(--accent);">CEO & Founder</p>
+                        <p>With over 25 years of real estate experience, Robert leads our investment strategy and overall vision.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=388&q=80" alt="COO" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 20px;">
+                        <h3>Sarah Johnson</h3>
+                        <p style="color: var(--accent);">Chief Operating Officer</p>
+                        <p>Sarah oversees all property operations and implementation of our value-add initiatives.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80" alt="CFO" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 20px;">
+                        <h3>Michael Chen</h3>
+                        <p style="color: var(--accent);">Chief Financial Officer</p>
+                        <p>Michael manages all financial operations, investor relations, and capital raising activities.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="text-center">Our Approach</h2>
+                <div class="about-content">
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Investment approach">
+                    </div>
+                    <div>
+                        <h3>Disciplined Investment Process</h3>
+                        <p>Our investment process begins with extensive market research to identify markets with strong demographic trends, job growth, and limited new supply. We then target properties that are undervalued or underperforming relative to their potential.</p>
+                        <p>Each potential acquisition undergoes rigorous financial modeling and due diligence, including physical inspections, environmental assessments, and market studies. We stress-test every investment under multiple economic scenarios to ensure resilience across market cycles.</p>
+                        <p>Once acquired, we implement our value-add business plan through strategic capital improvements, operational efficiencies, and proactive management. We continuously monitor performance and adjust our strategy as needed to maximize returns.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Portfolio Page -->
+    <div id="portfolio" class="page">
+        <section class="section" style="padding-top: 150px;">
+            <div class="container">
+                <h2>Our Investment Portfolio</h2>
+                <p>Explore our current and past investments. Each property represents our strategic approach to value creation.</p>
+                
+                <div class="portfolio-grid">
+                    <div class="portfolio-item" data-property="property1">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Luxury Apartments" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h3>Harbor View Apartments</h3>
+                            <p>Miami, FL | 240 Units</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-property="property2">
+                        <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Modern Office Building" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h3>TechHub Office Center</h3>
+                            <p>Austin, TX | 85,000 SQ FT</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-property="property3">
+                        <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=784&q=80" alt="Mixed Use Development" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h3>Willow Creek Plaza</h3>
+                            <p>Denver, CO | Mixed-Use</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-property="property4">
+                        <img src="https://images.unsplash.com/photo-1628133287836-40bd5453bed1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Industrial Property" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h3>Logistics Center</h3>
+                            <p>Phoenix, AZ | 120,000 SQ FT</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-property="property5">
+                        <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=396&q=80" alt="Retail Center" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h3>Market Street Retail</h3>
+                            <p>Nashville, TN | 65,000 SQ FT</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-property="property6">
+                        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=874&q=80" alt="Apartment Complex" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h3>Pine Grove Apartments</h3>
+                            <p>Raleigh, NC | 180 Units</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <section class="section" style="padding-top: 150px;">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <p>Interested in learning more about our investment opportunities? Reach out to our team.</p>
+                
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt contact-icon"></i>
+                            <p>1234 Financial Blvd, Suite 500<br>Miami, FL 33101</p>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone contact-icon"></i>
+                            <p>(555) 123-4567</p>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope contact-icon"></i>
+                            <p>info@stonegatecapital.com</p>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-clock contact-icon"></i>
+                            <p>Monday - Friday: 9am - 5pm EST</p>
+                        </div>
+                        
+                        <div class="social-links" style="margin-top: 30px;">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3>Send Us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" class="form-control" placeholder="Your Email" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" class="form-control" placeholder="Your Phone">
+                            </div>
+                            <div class="form-group">
+                                <select class="form-control" required>
+                                    <option value="" disabled selected>I am interested in...</option>
+                                    <option value="investment">Investment Opportunities</option>
+                                    <option value="partnership">Broker Partnership</option>
+                                    <option value="property">Property Submission</option>
+                                    <option value="other">Other Inquiry</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <textarea class="form-control" placeholder="Your Message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <section class="section" style="padding-top: 150px;">
+            <div class="container">
+                <div class="password-protection">
+                    <h2>Investor Login</h2>
+                    <p>Please enter your credentials to access our investor portal.</p>
+                    
+                    <form class="password-form">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Username" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" class="form-control" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Login</button>
+                    </form>
+                    
+                    <p style="margin-top: 20px; font-size: 0.9rem;">
+                        <a href="#">Forgot your password?</a><br>
+                        New investor? <a href="#" onclick="showPage('contact')">Contact us</a> for access.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
 
     <!-- Footer -->
     <footer>
@@ -699,10 +933,10 @@
             <div class="footer-col">
                 <h4>Quick Links</h4>
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="portfolio.html">Portfolio</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                    <li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li>
+                    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
                 </ul>
             </div>
             
@@ -712,7 +946,7 @@
                     <li><a href="#">Investment Strategy</a></li>
                     <li><a href="#">Market Reports</a></li>
                     <li><a href="#">FAQ</a></li>
-                    <li><a href="#">Login Portal</a></li>
+                    <li><a href="#" onclick="showPage('login')">Login Portal</a></li>
                 </ul>
             </div>
             
@@ -783,6 +1017,36 @@
     </div>
 
     <script>
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update menu active state
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Update URL hash
+            window.location.hash = pageId;
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Check URL hash on load
+        window.addEventListener('load', function() {
+            if (window.location.hash) {
+                const pageId = window.location.hash.substring(1);
+                showPage(pageId);
+            }
+        });
+        
         // Mobile Menu Toggle
         document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
             document.getElementById('menu').classList.toggle('show');
@@ -855,6 +1119,72 @@
                     "LEED Gold certification achieved",
                     "45% investor return upon stabilization"
                 ]
+            },
+            property4: {
+                title: "Logistics Center",
+                location: "Phoenix, AZ",
+                image: "https://images.unsplash.com/photo-1628133287836-40bd5453bed1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80",
+                description: "A state-of-the-art logistics and distribution facility in the Phoenix metro area. This property serves major e-commerce and logistics tenants with easy freeway access and modern amenities.",
+                units: "120,000",
+                year: "2022",
+                roi: "15.8%",
+                value: "$28M",
+                renovation: [
+                    "HVAC system upgrades",
+                    "Loading dock improvements",
+                    "Office space modernization",
+                    "Parking lot expansion and repaving"
+                ],
+                highlights: [
+                    "100% leased to investment-grade tenants",
+                    "10-year weighted average lease term",
+                    "Located in a foreign trade zone with tax benefits",
+                    "15% annual appreciation since acquisition"
+                ]
+            },
+            property5: {
+                title: "Market Street Retail",
+                location: "Nashville, TN",
+                image: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=396&q=80",
+                description: "A premier retail center in Nashville's thriving Gulch neighborhood. This property features a mix of local boutiques, national retailers, and popular dining establishments.",
+                units: "65,000",
+                year: "2020",
+                roi: "19.2%",
+                value: "$42M",
+                renovation: [
+                    "Facade and signage upgrades",
+                    "Common area improvements",
+                    "Parking lot enhancements",
+                    "Tenant space improvements"
+                ],
+                highlights: [
+                    "95% occupied with strong tenant sales",
+                    "Located in one of Nashville's fastest-growing areas",
+                    "25% increase in foot traffic after renovations",
+                    "Anchor tenants include premium brands"
+                ]
+            },
+            property6: {
+                title: "Pine Grove Apartments",
+                location: "Raleigh, NC",
+                image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=874&q=80",
+                description: "A garden-style apartment community in Raleigh's thriving Research Triangle area. This property was acquired with a value-add strategy focused on unit upgrades and amenity enhancements.",
+                units: "180",
+                year: "2021",
+                roi: "21.4%",
+                value: "$36M",
+                renovation: [
+                    "Interior unit renovations",
+                    "Clubhouse and leasing office upgrade",
+                    "Pool and fitness center improvements",
+                    "Landscaping and curb appeal enhancements"
+                ],
+                highlights: [
+                    "20% rental rate premium achieved",
+                    "98% occupancy within 9 months of renovation",
+                    "Located near major employment centers",
+                    "Refinanced after 24 months, returning 50% of investor capital"
+                ]
             }
         };
         
@@ -910,6 +1240,13 @@
                 modal.style.display = 'none';
                 document.body.style.overflow = 'auto';
             }
+        });
+        
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message. We will be in touch shortly.');
+            this.reset();
         });
     </script>
 </body>
